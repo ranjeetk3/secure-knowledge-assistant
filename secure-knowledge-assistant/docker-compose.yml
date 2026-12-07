@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    command: ["api"]
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    volumes: ["state:/state"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 20
+  mcp:
+    build: .
+    command: ["mcp"]
+    ports: ["8001:8001"]
+    env_file:
+      - path: .env
+        required: false
+    volumes: ["state:/state"]
+    depends_on:
+      api: {condition: service_healthy}   # the api service seeds the demo keys first
+volumes:
+  state:

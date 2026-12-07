@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/keys.json
+data/demo_keys.json
+data/audit.jsonl
+docs/postman/Local.postman_environment.json
+docs/postman/curls.txt
+docs/postman/SecureKnowledgeAssistant.postman_collection.json

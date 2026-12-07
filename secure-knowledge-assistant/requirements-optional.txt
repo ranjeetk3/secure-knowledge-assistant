@@ -1,0 +1,2 @@
+# Neural embeddings and cross-encoder reranking (SKA_EMBEDDER=st, SKA_RERANKER=cross-encoder)
+sentence-transformers>=3
